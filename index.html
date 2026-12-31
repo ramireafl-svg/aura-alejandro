@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Encounters of Aura and Alejandro — The Series | Aura Valen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0b0a;--card:#1d1713;--gold:#d8b27a;--gold2:#f0d9a8;--muted:#b8a99a;--line:rgba(216,178,122,.18);--rose:#e8b4b4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f4efe9;font-family:Inter,system-ui,sans-serif;line-height:1.5}
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:rgba(14,11,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.nav a:hover{color:var(--gold)}
+.hero{padding:140px 24px 60px;text-align:center;max-width:860px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(42px,8vw,72px);line-height:1.05;margin:0 0 16px}
+.tag{color:var(--gold);font-size:18px;margin-bottom:20px}
+.lead{color:var(--muted);max-width:640px;margin:0 auto 36px;font-size:17px}
+#seriesCover{max-width:420px;margin:0 auto 40px;border-radius:12px;overflow:hidden;display:none}
+#seriesCover img{width:100%;display:block}
+.section{padding:20px 24px 80px;max-width:1200px;margin:0 auto}
+.chapters-grid{display:flex;gap:18px;overflow-x:auto;padding:10px 0 20px;scroll-snap-type:x mandatory}
+.chapter-card{flex:0 0 280px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;scroll-snap-align:start;transition:transform .25s}
+.chapter-card:hover{transform:scale(1.04)}
+.chapter-cover{aspect-ratio:9/14;background:#111;position:relative}
+.chapter-cover img{width:100%;height:100%;object-fit:cover}
+.placeholder{display:flex;align-items:center;justify-content:center;height:100%;font-size:48px;color:var(--gold)}
+.chapter-info{padding:14px 16px 18px}
+.chapter-info h3{font-family:'Cormorant Garamond',serif;font-size:22px;margin:0 0 6px}
+.synopsis{color:var(--muted);font-size:14px;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chapter-meta{display:flex;justify-content:space-between;align-items:center}
+.price{color:var(--gold);font-weight:500}
+.btn{background:var(--gold);color:#1a120c;border:none;padding:8px 16px;border-radius:99px;font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--gold2)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.admin-toggle{position:fixed;bottom:20px;right:20px;background:#d8b27a;color:#1a120c;border:none;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:500;cursor:pointer;z-index:999}
+.admin-panel{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.admin-panel.open{display:flex}
+.admin-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:28px;width:100%;max-width:520px;margin-top:20px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.form-group input,.form-group textarea{width:100%;padding:10px 12px;background:#16110e;border:1px solid var(--line);border-radius:8px;color:#f4efe9;font-size:14px}
+.form-group textarea{min-height:80px;resize:vertical}
+.admin-actions{display:flex;gap:10px;margin-top:10px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item button{background:none;border:none;color:var(--gold);cursor:pointer;font-size:13px}
+#ageGate{position:fixed;inset:0;background:var(--bg);z-index:300;display:flex;align-items:center;justify-content:center}
+.age-box{text-align:center;max-width:420px;padding:32px}
+</style>
+</head>
+<body>
+<div id="ageGate">
+  <div class="age-box">
+    <div class="eyebrow">Adults Only</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:36px;margin:10px 0 16px">18+ Verification</h2>
+    <p class="lead" style="margin-bottom:28px">This site contains adult content. By continuing you confirm that you are 18 years or older.</p>
+    <button class="btn" id="ageConfirm">I am 18 or older</button>
+  </div>
+</div>
+
+<nav class="nav">
+  <a href="#">Aura Valen</a>
+  <div style="display:flex;gap:22px">
+    <a href="#chapters">Chapters</a>
+    <a href="https://auravalen.net" target="_blank">Official Site</a>
+    <a href="https://www.fanvue.com/auravalen.model" target="_blank">Fanvue</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">Aura Valen · Exclusive Series</div>
+  <h1>The Encounters of<br>Aura and Alejandro</h1>
+  <p class="tag">— The Series —</p>
+  <p class="lead">Intimate moments. Unexpected meetings. Stories told between Miami nights and private rooms. Unlock each chapter on Fanvue.</p>
+  <div id="seriesCover"><img id="seriesCoverImg" alt="Series cover"></div>
+</header>
+
+<section class="section" id="chapters">
+  <div class="eyebrow">Available Chapters</div>
+  <h2 style="font-family:'Cormorant Garamond',serif;font-size:36px;margin:8px 0 24px">Watch the Story Unfold</h2>
+  <div class="chapters-grid" id="chaptersGrid"></div>
+  <div class="empty" id="emptyState">No chapters published yet.</div>
+</section>
+
+<footer class="footer">
+  © 2026 Aura Studios · Aura Valen · <a href="?admin" style="color:var(--muted);text-decoration:none">Admin</a><br>
+  Aura Valen is an AI-generated virtual character. All content is digital art. Adults only (18+).
+</footer>
+
+
+
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;margin:0">Admin</h2>
+      <button id="closeAdmin" style="background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer">×</button>
+    </div>
+    <div id="passwordGate">
+      <p class="lead" style="margin-bottom:20px">Enter the password to manage chapters.</p>
+      <div class="form-group"><input type="password" id="adminPassword" placeholder="Password"></div>
+      <button class="btn" id="loginBtn">Enter</button>
+      <p id="passwordError" style="color:var(--rose);display:none;margin-top:10px">Incorrect password</p>
+    </div>
+    <div id="adminContent" style="display:none">
+      <form id="seriesCoverForm">
+        <h3 style="font-size:20px;margin-bottom:12px">Series Cover</h3>
+        <div class="form-group"><label>Cover URL</label><input type="url" id="seriesCoverUrl" placeholder="https://..."></div>
+        <div class="form-group"><label>Or upload</label><input type="file" id="seriesCoverFile" accept="image/*"></div>
+        <div class="admin-actions"><button type="submit" class="btn">Set Cover</button> <button type="button" class="btn" id="removeSeriesCover" style="background:transparent;color:var(--gold);border:1px solid var(--line)">Remove</button></div>
+      </form>
+      <hr style="border:none;border-top:1px solid var(--line);margin:28px 0">
+      <form id="chapterForm">
+        <h3 style="font-size:20px;margin-bottom:12px">Add / Edit Chapter</h3>
+        <div class="form-group"><label>Title</label><input id="title" required></div>
+        <div class="form-group"><label>Synopsis</label><textarea id="synopsis" required></textarea></div>
+        <div class="form-group"><label>Price</label><input id="price" placeholder="$5" required></div>
+        <div class="form-group"><label>Fanvue Link</label><input type="url" id="link" required></div>
+        <div class="form-group"><label>Cover URL</label><input type="url" id="coverUrl"></div>
+        <div class="form-group"><label>Or upload cover</label><input type="file" id="coverFile" accept="image/*"></div>
+        <div class="admin-actions">
+          <button type="submit" class="btn" id="saveBtn">Add Chapter</button>
+          <button type="button" class="btn" id="cancelEdit" style="display:none;background:transparent;color:var(--gold);border:1px solid var(--line)">Cancel</button>
+        </div>
+      </form>
+      <div id="adminList" style="margin-top:24px"></div>
+      <hr style="border:none;border-top:1px solid var(--line);margin:28px 0">
+      <button class="btn" id="saveAllBtn">Save All Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = "/.netlify/functions/series-datos";
+let data = { cover: "", chapters: [] };
+let editingId = null;
+let adminKey = "";
+
+function escapeHtml(str){ const d=document.createElement("div"); d.textContent=str; return d.innerHTML; }
+function fileToDataUrl(file){ return new Promise(r=>{ const rd=new FileReader(); rd.onload=()=>r(rd.result); rd.readAsDataURL(file); }); }
+function toast(msg){ alert(msg); }
+
+async function load(){
+  try{
+    const r = await fetch(API);
+    if(r.ok) data = await r.json();
+  }catch(e){}
+  render();
+}
+
+function render(){
+  const coverEl=document.getElementById("seriesCover");
+  const coverImg=document.getElementById("seriesCoverImg");
+  if(data.cover){ coverImg.src=data.cover; coverEl.style.display="block"; } else coverEl.style.display="none";
+  const grid=document.getElementById("chaptersGrid");
+  const empty=document.getElementById("emptyState");
+  grid.innerHTML="";
+  if(!data.chapters.length){ empty.style.display="block"; return; }
+  empty.style.display="none";
+  data.chapters.forEach(ch=>{
+    const card=document.createElement("div");
+    card.className="chapter-card";
+    const cover=ch.cover?`<img src="${ch.cover}" alt="">`:`<div class="placeholder">A</div>`;
+    card.innerHTML=`<div class="chapter-cover">${cover}</div><div class="chapter-info"><h3>${escapeHtml(ch.title)}</h3><p class="synopsis">${escapeHtml(ch.synopsis)}</p><div class="chapter-meta"><span class="price">${escapeHtml(ch.price)}</span><a href="${ch.link}" target="_blank" rel="noopener" class="btn">Unlock</a></div></div>`;
+    grid.appendChild(card);
+  });
+  renderAdminList();
+}
+
+function renderAdminList(){
+  const list=document.getElementById("adminList");
+  if(!list) return;
+  list.innerHTML="<h3 style='font-size:20px;margin-bottom:8px'>Chapters</h3>";
+  if(!data.chapters.length){ list.innerHTML+="<p style='color:var(--muted)'>No chapters yet.</p>"; return; }
+  data.chapters.forEach((ch,i)=>{
+    const div=document.createElement("div");
+    div.className="item";
+    div.innerHTML=`<div><strong>${escapeHtml(ch.title)}</strong><br><small style="color:var(--muted)">${escapeHtml(ch.price)}</small></div><div><button onclick="editChapter(${i})">Edit</button> <button onclick="deleteChapter(${i})">Delete</button></div>`;
+    list.appendChild(div);
+  });
+}
+
+async function saveAll(){
+  if(!adminKey) return toast("Not logged in");
+  try{
+    const r = await fetch(API, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({accion:"guardar", clave:adminKey, datos:data})
+    });
+    if(r.ok) toast("Saved");
+    else toast("Error saving");
+  }catch(e){ toast("Connection error"); }
+}
+
+document.getElementById("ageConfirm").onclick=()=>{ document.getElementById("ageGate").style.display="none"; };
+const params = new URLSearchParams(location.search);
+if (params.has("admin")) {
+  document.getElementById("adminPanel").classList.add("open");
+  document.getElementById("ageGate").style.display = "none";
+}
+document.getElementById("adminToggle") && (document.getElementById("adminToggle").onclick = () => document.getElementById("adminPanel").classList.add("open"));
+document.getElementById("closeAdmin").onclick=()=>document.getElementById("adminPanel").classList.remove("open");
+
+document.getElementById("loginBtn").onclick=async()=>{
+  const clave = document.getElementById("adminPassword").value;
+  const errEl = document.getElementById("passwordError");
+  errEl.style.display = "none";
+  try{
+    const r = await fetch(API, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({accion:"login", clave})
+    });
+    const text = await r.text();
+    if(r.ok){
+      adminKey = clave;
+      document.getElementById("passwordGate").style.display="none";
+      document.getElementById("adminContent").style.display="block";
+    } else {
+      errEl.textContent = "Error " + r.status + ": " + text.substring(0, 150);
+      errEl.style.display = "block";
+    }
+  }catch(e){
+    errEl.textContent = "Connection error: " + e.message;
+    errEl.style.display = "block";
+  }
+};
+
+document.getElementById("seriesCoverForm").onsubmit=async e=>{
+  e.preventDefault();
+  let cover=document.getElementById("seriesCoverUrl").value.trim();
+  const file=document.getElementById("seriesCoverFile").files[0];
+  if(file) cover=await fileToDataUrl(file);
+  if(cover){ data.cover=cover; render(); }
+};
+
+document.getElementById("removeSeriesCover").onclick=()=>{ data.cover=""; render(); };
+
+document.getElementById("chapterForm").onsubmit=async e=>{
+  e.preventDefault();
+  let cover=document.getElementById("coverUrl").value.trim();
+  const file=document.getElementById("coverFile").files[0];
+  if(file) cover=await fileToDataUrl(file);
+  const ch={title:document.getElementById("title").value.trim(),synopsis:document.getElementById("synopsis").value.trim(),price:document.getElementById("price").value.trim(),link:document.getElementById("link").value.trim(),cover};
+  if(editingId!==null) data.chapters[editingId]=ch; else data.chapters.push(ch);
+  document.getElementById("chapterForm").reset();
+  editingId=null;
+  document.getElementById("saveBtn").textContent="Add Chapter";
+  document.getElementById("cancelEdit").style.display="none";
+  render();
+};
+
+window.editChapter=i=>{
+  const ch=data.chapters[i];
+  document.getElementById("title").value=ch.title;
+  document.getElementById("synopsis").value=ch.synopsis;
+  document.getElementById("price").value=ch.price;
+  document.getElementById("link").value=ch.link;
+  document.getElementById("coverUrl").value=ch.cover&&ch.cover.startsWith("http")?ch.cover:"";
+  editingId=i;
+  document.getElementById("saveBtn").textContent="Update Chapter";
+  document.getElementById("cancelEdit").style.display="inline-block";
+};
+
+window.deleteChapter=i=>{ if(confirm("Delete?")){ data.chapters.splice(i,1); render(); } };
+
+document.getElementById("cancelEdit").onclick=()=>{
+  document.getElementById("chapterForm").reset();
+  editingId=null;
+  document.getElementById("saveBtn").textContent="Add Chapter";
+  document.getElementById("cancelEdit").style.display="none";
+};
+
+document.getElementById("saveAllBtn").onclick = saveAll;
+
+load();
+</script>
+</body>
+</html>
